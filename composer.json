@@ -1,58 +1,58 @@
 {
-    "name": "saucebase/changelog",
-    "description": "Laravel changelog module for Saucebase: a public page that shows users what shipped, with GitHub releases imported as drafts you edit and publish from a Filament admin. Vue and React (Inertia).",
-    "keywords": [
-        "saucebase",
-        "saucebase-module",
-        "laravel",
-        "laravel-package",
-        "filament",
-        "inertiajs",
-        "vuejs",
-        "reactjs",
-        "changelog",
-        "release-notes",
-        "product-updates",
-        "whats-new",
-        "github-releases"
-    ],
-    "homepage": "https://docs.saucebase.dev/modules/changelog/",
-    "type": "saucebase-module",
-    "license": "MIT",
-    "version": "v0.1.0",
-    "require": {
-        "saucebase/core": "^3.8"
+  "name": "saucebase/changelog",
+  "description": "Laravel changelog module for Saucebase: a public page that shows users what shipped, with GitHub releases imported as drafts you edit and publish from a Filament admin. Vue and React (Inertia).",
+  "keywords": [
+    "saucebase",
+    "saucebase-module",
+    "laravel",
+    "laravel-package",
+    "filament",
+    "inertiajs",
+    "vuejs",
+    "reactjs",
+    "changelog",
+    "release-notes",
+    "product-updates",
+    "whats-new",
+    "github-releases"
+  ],
+  "homepage": "https://docs.saucebase.dev/modules/changelog/",
+  "type": "saucebase-module",
+  "license": "MIT",
+  "version": "v0.1.0",
+  "require": {
+    "saucebase/core": "^3.8"
+  },
+  "authors": [
+    {
+      "name": "Saucebase",
+      "email": "hello@saucebase.dev"
+    }
+  ],
+  "extra": {
+    "saucebase": {
+      "frameworks": [
+        "vue",
+        "react"
+      ]
     },
-    "authors": [
-        {
-            "name": "Saucebase",
-            "email": "hello@saucebase.dev"
-        }
-    ],
-    "extra": {
-        "saucebase": {
-            "frameworks": [
-                "vue",
-                "react"
-            ]
-        },
-        "laravel": {
-            "providers": [
-                "Modules\\Changelog\\Providers\\ChangelogServiceProvider"
-            ]
-        }
-    },
-    "autoload": {
-        "psr-4": {
-            "Modules\\Changelog\\": "src/",
-            "Modules\\Changelog\\Database\\Factories\\": "database/factories/",
-            "Modules\\Changelog\\Database\\Seeders\\": "database/seeders/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Modules\\Changelog\\Tests\\": "tests/"
-        }
-    },
-    "minimum-stability": "stable"
+    "laravel": {
+      "providers": [
+        "Modules\\Changelog\\Providers\\ChangelogServiceProvider"
+      ]
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Modules\\Changelog\\": "src/",
+      "Modules\\Changelog\\Database\\Factories\\": "database/factories/",
+      "Modules\\Changelog\\Database\\Seeders\\": "database/seeders/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Modules\\Changelog\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "stable"
 }
