@@ -4,7 +4,7 @@ import { TypeNav } from './TypeNav';
 
 /**
  * The kinds of change above the changelog, with "All" first. The current one is filled.
- * Renders nothing when there is only one kind to choose.
+ * Renders nothing when there is only one kind, unless a kind is being listed.
  */
 const meta = preview.meta({
     title: 'Changelog/TypeNav',
@@ -48,5 +48,13 @@ export const OneType = meta.story({
     args: { types: [{ value: 'new', label: 'New' }] },
     play: async ({ canvas }) => {
         await expect(canvas.queryByRole('navigation')).toBeNull();
+    },
+});
+
+/** The list was reopened on a kind whose last entry is gone: "All" is still there to leave it. */
+export const SelectedTypeGone = meta.story({
+    args: { types: [{ value: 'new', label: 'New' }], active: 'fixed' },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByTestId('type-nav-all')).toBeVisible();
     },
 });

@@ -2,13 +2,12 @@
 
 namespace Modules\Changelog\Actions;
 
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Modules\Changelog\Models\Entry;
 use Modules\Changelog\ReleaseNotes;
 use Modules\Changelog\Settings\ChangelogSettings;
+use Throwable;
 
 /**
  * Brings GitHub releases in as drafts. Never publishes, and never touches an entry
@@ -19,7 +18,7 @@ class ImportReleases
     public function __construct(private readonly ChangelogSettings $settings) {}
 
     /**
-     * @return array{imported: int, failed: list<string>} the repositories GitHub refused are in `failed`
+     * @return array{imported: int, failed: list<string>} the repositories that stopped halfway, or that GitHub refused, are in `failed`
      */
     public function handle(): array
     {
@@ -28,18 +27,15 @@ class ImportReleases
 
         foreach ($this->settings->repositories as $repository) {
             try {
-                $releases = $this->releases($repository);
-            } catch (RequestException|ConnectionException $e) {
+                foreach ($this->releases($repository) as $release) {
+                    if ($this->import($repository, $release)) {
+                        $imported++;
+                    }
+                }
+            } catch (Throwable $e) {
+                // Whatever went wrong, the other repositories still get their turn.
                 report($e);
                 $failed[] = $repository;
-
-                continue;
-            }
-
-            foreach ($releases as $release) {
-                if ($this->import($repository, $release)) {
-                    $imported++;
-                }
             }
         }
 

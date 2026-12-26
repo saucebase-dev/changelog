@@ -14,6 +14,8 @@ final class ReleaseNotes
 {
     private const PREFIX = '(?:feat|fix|perf|refactor|chore|docs|style|test|build|ci|revert)(?:\([^)]*\))?!?:\s*';
 
+    private const CONTRIBUTORS = '~^#+ New Contributors\s*$.*?(?=^#|^\**Full Changelog|\z)~msi';
+
     private readonly string $markdown;
 
     public function __construct(private readonly ?string $body, string $repository)
@@ -24,7 +26,7 @@ final class ReleaseNotes
 
         $markdown = (string) preg_replace([
             '~<!--.*?-->~s',
-            '~^#+ New Contributors\s*$.*?(?=^#|^\**Full Changelog|\z)~msi',
+            self::CONTRIBUTORS,
             '~^\**Full Changelog\**:.*$~mi',
             '~^#+ What.s Changed\s*$~miu',
             '~ by @\S+ in https://github\.com/\S+~i',
@@ -76,7 +78,8 @@ final class ReleaseNotes
     /** A guess from the commit prefixes, or the headings semantic-release writes. */
     public function type(): EntryType
     {
-        $body = (string) $this->body;
+        // Its list names people, not changes.
+        $body = (string) preg_replace(self::CONTRIBUTORS, '', str_replace("\r\n", "\n", (string) $this->body));
 
         if (preg_match('~^\s*[*-]\s+feat\b|^#+ Features\b~mi', $body)) {
             return EntryType::New;

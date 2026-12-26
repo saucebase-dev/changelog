@@ -107,7 +107,7 @@ class Entry extends Model implements HasMedia, Sitemapable
      * None for a draft: an imported one is often titled after its version, so the address
      * is made from the title it is published with.
      *
-     * @return array<string, array{source: string, includeTrashed: bool, method: \Closure}>
+     * @return array<string, array{source: string, includeTrashed: bool, maxLength: int, method: \Closure}>
      */
     public function sluggable(): array
     {
@@ -115,6 +115,8 @@ class Entry extends Model implements HasMedia, Sitemapable
             ? ['slug' => [
                 'source' => 'title',
                 'includeTrashed' => true,
+                // Leaves room in the column for the number that tells two alike apart.
+                'maxLength' => 240,
                 // A title of only emoji leaves nothing to make an address from.
                 'method' => fn (string $title, string $separator): string => Str::slug($title, $separator) ?: 'entry',
             ]]

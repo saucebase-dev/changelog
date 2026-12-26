@@ -212,6 +212,15 @@ class ChangelogPageTest extends TestCase
         $this->get($entries[0]->url())->assertOk();
     }
 
+    public function test_the_longest_titles_get_addresses_that_fit_the_column(): void
+    {
+        $entries = Entry::factory()->published()->count(2)->create(['title' => str_repeat('a', 255)]);
+
+        $slugs = $entries->pluck('slug')->unique();
+        $this->assertCount(2, $slugs);
+        $this->assertLessThanOrEqual(255, $slugs->max(fn (string $slug): int => strlen($slug)));
+    }
+
     public function test_publishing_without_a_date_uses_now(): void
     {
         $this->freezeSecond();

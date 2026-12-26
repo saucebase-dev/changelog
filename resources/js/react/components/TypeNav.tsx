@@ -8,7 +8,7 @@ const base = 'rounded-full px-3 py-1.5 text-sm font-medium transition-colors';
 const idle = 'bg-muted text-muted-foreground hover:text-foreground';
 const current = 'bg-primary text-primary-foreground';
 
-/** The kinds of change above the list, with "All" first. Hidden when there is only one. */
+/** The kinds of change above the list, with "All" first. Hidden when there is nothing to choose. */
 export function TypeNav({
     types,
     active,
@@ -19,7 +19,7 @@ export function TypeNav({
 }) {
     const t = useT();
 
-    if (types.length <= 1) {
+    if (types.length <= 1 && active === null) {
         return null;
     }
 

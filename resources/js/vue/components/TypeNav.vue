@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/vue3';
 
 import type { TypeOption } from '../../types';
 
-/** The kinds of change above the list, with "All" first. Hidden when there is only one. */
+/** The kinds of change above the list, with "All" first. Hidden when there is nothing to choose. */
 defineProps<{
     types: TypeOption[];
     /** The kind being listed; null when everything is. */
@@ -17,7 +17,7 @@ const current = 'bg-primary text-primary-foreground';
 
 <template>
     <nav
-        v-if="types.length > 1"
+        v-if="types.length > 1 || active !== null"
         :aria-label="$t('Types of change')"
         data-testid="type-nav"
         class="mb-10 flex flex-wrap gap-2"

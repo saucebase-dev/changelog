@@ -45,7 +45,7 @@ class EntriesTable
                 SelectFilter::make('type')
                     ->options(EntryType::class),
                 SelectFilter::make('repository')
-                    ->options(fn (): array => Entry::query()->whereNotNull('repository')->distinct()->orderBy('repository')->pluck('repository', 'repository')->all()),
+                    ->options(fn (): array => Entry::withTrashed()->whereNotNull('repository')->distinct()->orderBy('repository')->pluck('repository', 'repository')->all()),
                 TrashedFilter::make(),
             ])
             ->recordActions([

@@ -121,6 +121,16 @@ class ImportReleasesTest extends TestCase
         $this->artisan('changelog:import')->assertFailed();
     }
 
+    /** Not a GitHub error, but nothing the import can use either. */
+    public function test_an_answer_that_makes_no_sense_does_not_stop_the_other_repositories(): void
+    {
+        $this->follow('acme/odd', 'acme/app');
+        Http::fake(['api.github.com/repos/acme/odd/releases*' => Http::response('[{"id": 5}]')]);
+        $this->fakeReleases([$this->release()]);
+
+        $this->assertSame(['imported' => 1, 'failed' => ['acme/odd']], $this->import());
+    }
+
     public function test_the_token_is_sent_only_when_there_is_one(): void
     {
         $this->fakeReleases([]);

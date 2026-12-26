@@ -91,6 +91,7 @@ class ReleaseNotesTest extends TestCase
             'a feature among fixes' => ["* fix: a\n* feat: b", EntryType::New],
             'only fixes' => ["* fix: a\n* fix(ui): b", EntryType::Fixed],
             'anything else' => ["* chore: a\n* fix: b", EntryType::Improved],
+            'a fix by a new contributor' => ["## What's Changed\n* fix: a by @hubot in https://github.com/acme/app/pull/7\n\n## New Contributors\n* @hubot made their first contribution in https://github.com/acme/app/pull/7\n\n**Full Changelog**: https://github.com/acme/app/compare/v1...v2", EntryType::Fixed],
             'plain words' => ['We made it faster.', EntryType::Improved],
             'semantic-release fixes' => ["## [1.2.4](https://github.com/acme/app/compare/v1.2.3...v1.2.4) (2026-12-01)\n\n### Bug Fixes\n\n* **auth:** keep the session", EntryType::Fixed],
             'semantic-release fixes and speed' => ["### Bug Fixes\n\n* one\n\n### Performance Improvements\n\n* two", EntryType::Improved],

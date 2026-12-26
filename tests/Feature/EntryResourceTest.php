@@ -136,6 +136,15 @@ class EntryResourceTest extends TestCase
             ->assertActionVisible(TestAction::make('edit')->table($entry));
     }
 
+    public function test_deleted_entries_can_be_filtered_by_their_repository(): void
+    {
+        Entry::factory()->create(['repository' => 'acme/app'])->delete();
+
+        $filter = Livewire::test(ListEntries::class)->instance()->getTable()->getFilter('repository');
+
+        $this->assertSame(['acme/app' => 'acme/app'], $filter->getOptions());
+    }
+
     public function test_the_import_button_brings_in_the_releases(): void
     {
         $this->follow('acme/app');
