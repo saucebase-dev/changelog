@@ -1,0 +1,25 @@
+# https://taskfile.dev
+version: '3'
+
+tasks:
+    # ── Testing ───────────────────────────────────────────────────
+    test:php:
+        desc: Run PHPUnit tests for Changelog module
+        cmd: php artisan test --testsuite=Modules --filter='^Modules\\Changelog\\Tests'
+
+    test:e2e:
+        desc: Run E2E tests for Changelog module
+        cmd: npx playwright test --project="@changelog*" {{.CLI_ARGS}}
+        interactive: true
+
+    # ── Database ──────────────────────────────────────────────────
+
+    db:seed:showcase:
+        desc: Seed the Changelog module with sample content
+        cmd: '{{.APP}} php artisan modules:seed --module=changelog --state=showcase'
+
+    # ── Code Generation ────────────────────────────────────────────
+
+    types:generate:
+        desc: Generate TypeScript types from PHP DTOs and enums
+        cmd: '{{.APP}} php artisan module:generate-types changelog'
