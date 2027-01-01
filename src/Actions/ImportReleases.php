@@ -2,6 +2,7 @@
 
 namespace Modules\Changelog\Actions;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Modules\Changelog\Models\Entry;
@@ -99,7 +100,8 @@ class ImportReleases
             'type' => $notes->type(),
             // With several repositories a bare number says nothing about which product it is.
             'version' => count($this->settings->repositories) === 1 ? $tag : null,
-            'published_at' => $release['published_at'],
+            // GitHub's time is UTC, and Eloquent stores a date's clock time as it is.
+            'published_at' => Carbon::make($release['published_at'])?->setTimezone(config('app.timezone')),
             'repository' => $repository,
             'tag' => $tag,
         ])->wasRecentlyCreated;
