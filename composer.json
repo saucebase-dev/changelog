@@ -19,7 +19,7 @@
   "homepage": "https://docs.saucebase.dev/modules/changelog/",
   "type": "saucebase-module",
   "license": "MIT",
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "require": {
     "saucebase/core": "^3.8"
   },
